@@ -1,29 +1,50 @@
 package com.example.skyguard.util;
 
-import java.util.LinkedList;
-import java.util.Queue;
+import com.example.skyguard.model.HavaAraci;
+import java.util.ArrayList;
+import java.util.List;
 
-//  Generic Sınıf Tanımı (<T>)
-// Bu sınıf, içine ne atarsan (T) onu sıraya dizer.
-public class HavaKuyrugu<T> {
+// <T extends HavaAraci> DEMEK:
+// "Bu liste içine her şeyi koyamazsın (String, Sayı vs. olmaz).
+// Sadece 'HavaAraci' ve onun çocuklarını (Helikopter, YolcuUcagi) koyabilirsin."
+// Bu sayede Tip Güvenliği (Type Safety) sağlıyoruz.
 
-    // Java'nın hazır kuyruk yapısını kullanıyoruz
-    private Queue<T> kuyruk = new LinkedList<>();
+public class HavaKuyrugu<T extends HavaAraci> {
 
-    // Kuyruğa eleman ekleme
-    public void ekle(T eleman) {
-        kuyruk.add(eleman);
-        System.out.println("Kuyruğa eklendi. Sırada bekleyen sayısı: " + kuyruk.size());
+    // T tipinde (yani HavaAraci türünde) bir liste
+    private List<T> kuyrukListesi = new ArrayList<>();
+
+    // Kuyruğa araç ekleme metodu
+    public void kuyrugaEkle(T arac) {
+        kuyrukListesi.add(arac);
+        System.out.println(arac.getKuyrukNo() + " kuyruğa eklendi.");
     }
 
-    // Kuyruktan eleman alma (İlk giren ilk çıkar)
-    public T siradakiniGetir() {
-        return kuyruk.poll(); // Kuyruk boşsa null döner
+    // Sıradaki aracı getirip listeden silen metot (FIFO: İlk giren ilk çıkar)
+    public T siradakiAraciKaldir() {
+        if (kuyrukListesi.isEmpty()) {
+            return null;
+        }
+        // Listenin 0. elemanını (en baştakini) al ve sil
+        return kuyrukListesi.remove(0);
     }
 
-    // Kuyruk boş mu kontrolü
-    public boolean bosMu() {
-        return kuyruk.isEmpty();
+    // Kuyruğun dolu olup olmadığını kontrol et
+    public boolean kuyrukBosMu() {
+        return kuyrukListesi.isEmpty();
+    }
+
+    // Kuyruktaki araç sayısını ver
+    public int bekleyenAracSayisi() {
+        return kuyrukListesi.size();
+    }
+
+    // Kuyruktaki tüm araçları yazdır (Rapor için)
+    public void kuyruguYazdir() {
+        System.out.println("--- KALKIŞ BEKLEYENLER ---");
+        for (T arac : kuyrukListesi) {
+            // HavaAraci sınıfında getBilgi() gibi bir metot olduğunu varsayıyoruz
+            System.out.println("- " + arac.getKuyrukNo());
+        }
     }
 }
-    // Genel amacımız havada 4 uçak var ama tek pist varsa burda sıraya alma işlemi yapıyoruz .
