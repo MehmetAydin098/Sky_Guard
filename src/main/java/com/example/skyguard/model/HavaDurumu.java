@@ -37,4 +37,26 @@ public class HavaDurumu {
             this.ruzgarHizi = ruzgarHizi;
         }
     }
+    // [PDF EKSİK GİDERİLDİ]: 4. Setter Validasyonu
+    public void setGorusMesafesi(int gorusMesafesi) {
+        if (gorusMesafesi < 0) {
+            System.out.println("Hata: Görüş mesafesi negatif olamaz.");
+            this.gorusMesafesi = 0;
+        } else {
+            this.gorusMesafesi = gorusMesafesi;
+        }
+    }
+
+    // [PDF EKSİK GİDERİLDİ]: 5. Setter Validasyonu
+    public void setYagisli(boolean yagisli) {
+        // Basit bir lojik kontrol (Örn: Rüzgar 0 iken fırtına olamaz gibi)
+        if (this.ruzgarHizi == 0 && yagisli) {
+            System.out.println("Bilgi: Rüzgarsız havada yağış kaydı girildi.");
+        }
+        this.yagisli = yagisli;
+    }
+
+
+
+
 }

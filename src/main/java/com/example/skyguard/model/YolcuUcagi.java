@@ -23,14 +23,30 @@ public class YolcuUcagi extends HavaAraci {
 
     // YENİ EKLENEN KISIM: Kontrol Mantığı
     @Override
+
     public boolean kalkisIzniKontrol(HavaDurumu havaDurumu, double pistUzunlugu) {
-        // Yolcu uçakları güvenlik gereği buzlu pistte ve çok sert rüzgarda kalkamaz.
+        if (getAgirlik() > 350000) {
+            this.retNedeni = "Ağırlık limiti aşıldı! (Max 350.000kg)";
+            System.out.println("RET: " + this.retNedeni);
+            return false;
+        }
+        // [YENİ]: Görüş Mesafesi Kontrolü
+        if (havaDurumu.getGorusMesafesi() < 1000) {
+            this.retNedeni = "Düşük görüş mesafesi (" + havaDurumu.getGorusMesafesi() + " < 1000m)";
+            System.out.println("RET: " + this.retNedeni);
+            return false;
+        }
+
+
+
         if (havaDurumu.isPistBuzlu()) {
-            System.out.println("RET: Pist buzlu!");
+            this.retNedeni = "Pist buzlu (Güvenlik Riski)"; // <--- NOT ALDIK
+            System.out.println("RET: " + this.retNedeni);
             return false;
         }
         if (havaDurumu.getRuzgarHizi() > 80) {
-            System.out.println("RET: Rüzgar limiti aşıldı (Max 80 km/s).");
+            this.retNedeni = "Rüzgar limiti aşıldı (" + havaDurumu.getRuzgarHizi() + " > 80 km/s)"; // <--- NOT ALDIK
+            System.out.println("RET: " + this.retNedeni);
             return false;
         }
         return true;

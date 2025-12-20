@@ -21,27 +21,31 @@ public class KargoUcagi extends HavaAraci {
     // YENİ EKLENEN KISIM: Kontrol Mantığı
     @Override
     public boolean kalkisIzniKontrol(HavaDurumu havaDurumu, double pistUzunlugu) {
-        // 1. Kural: Pist buzluysa Kargo uçağı ASLA kalkamaz (Kayma riski).
+        if (getAgirlik() > 500000) {
+            this.retNedeni = "Ağırlık limiti aşıldı! (Max 500.000kg)";
+            System.out.println("RET: " + this.retNedeni);
+            return false;
+        }
+        // [YENİ]: Görüş Mesafesi Kontrolü
+        if (havaDurumu.getGorusMesafesi() < 800) {
+            this.retNedeni = "Düşük görüş mesafesi (" + havaDurumu.getGorusMesafesi() + " < 800m)";
+            System.out.println("RET: " + this.retNedeni);
+            return false;
+        }
         if (havaDurumu.isPistBuzlu()) {
-            System.out.println("RET: Pist buzlu, ağır tonajlı uçak kalkamaz.");
+            this.retNedeni = "Pist buzlu (Ağır tonaj riski)";
             return false;
         }
-
-        // 2. Kural: Rüzgar limiti (Kargo uçakları 100 km/s'ye kadar dayanır).
         if (havaDurumu.getRuzgarHizi() > 100) {
-            System.out.println("RET: Rüzgar çok şiddetli.");
+            this.retNedeni = "Rüzgar limiti aşıldı (" + havaDurumu.getRuzgarHizi() + " > 100 km/s)";
             return false;
         }
-
-        // 3. Kural: Pist uzunluğu (En az 2000m lazım).
         if (pistUzunlugu < 2000) {
-            System.out.println("RET: Pist yetersiz.");
+            this.retNedeni = "Pist yetersiz";
             return false;
         }
-
-        return true; // Her şey yolundaysa izin ver.
+        return true;
     }
-
     @Override
     public void kuleyeBilgiVer(String mesaj) { System.out.println("Kargo Pilotu: " + mesaj); }
     @Override

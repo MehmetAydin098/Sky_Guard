@@ -21,10 +21,19 @@ public class Helikopter extends HavaAraci {
     // YENİ EKLENEN KISIM: Kontrol Mantığı
     @Override
     public boolean kalkisIzniKontrol(HavaDurumu havaDurumu, double pistUzunlugu) {
-        // Helikopter pist durumundan (Buz vb.) etkilenmez çünkü dikey kalkar.
-        // Ancak rüzgar çok tehlikelidir.
+        if (getAgirlik() > 15000) {
+            this.retNedeni = "Ağırlık limiti aşıldı! (Max 15.000kg)";
+            System.out.println("RET: " + this.retNedeni);
+            return false;
+        }
+        // [YENİ]: Görüş Mesafesi Kontrolü
+        if (havaDurumu.getGorusMesafesi() < 500) {
+            this.retNedeni = "Düşük görüş (Sisli hava) (" + havaDurumu.getGorusMesafesi() + " < 500m)";
+            System.out.println("RET: " + this.retNedeni);
+            return false;
+        }
         if (havaDurumu.getRuzgarHizi() > 60) {
-            System.out.println("RET: Helikopter için rüzgar çok şiddetli!");
+            this.retNedeni = "Şiddetli rüzgar (" + havaDurumu.getRuzgarHizi() + " > 60 km/s)";
             return false;
         }
         return true;

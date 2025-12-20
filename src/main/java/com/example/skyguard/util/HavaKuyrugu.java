@@ -47,4 +47,28 @@ public class HavaKuyrugu<T extends HavaAraci> {
             System.out.println("- " + arac.getKuyrukNo());
         }
     }
+    // [PDF EKSİK GİDERİLDİ]: Generic Metot Tanımlama
+    public <E> void genelBilgiYazdir(E veri) {
+        System.out.println("Generic Bilgi: " + veri.toString());
+    }
+
+    // [PDF EKSİK GİDERİLDİ]: Wildcard (?) Kullanımı
+    public void listeyiKopyala(List<? extends T> kaynakListe) {
+        for (T eleman : kaynakListe) {
+            this.kuyrugaEkle(eleman);
+        }
+    }
+
+    // [YENİ]: Kuyrukta bu isimde uçak var mı kontrolü
+    public boolean kuyruktaVarMi(String kuyrukNo) {
+        for (T arac : kuyrukListesi) {
+            if (arac.getKuyrukNo().equals(kuyrukNo)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+
 }

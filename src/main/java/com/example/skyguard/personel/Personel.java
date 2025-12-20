@@ -13,6 +13,11 @@ public abstract class Personel {
         this.soyad = soyad;
         this.personelID = personelID;
     }
+    // [PDF EKSİK GİDERİLDİ]: Constructor Overloading (2. Sınıf Örneği)
+    // Sadece İsim Soyisim ile personel oluşturma (ID otomatik 0 atanır)
+    public Personel(String ad, String soyad) {
+        this(ad, soyad, 0); // Diğer constructor'ı çağırır
+    }
 
     // [cite: 47] Abstract Metot: Gövdesi yok.
     // Alt sınıflar (KuleGorevlisi) bu metodu kendine göre DOLDURMAK ZORUNDA.

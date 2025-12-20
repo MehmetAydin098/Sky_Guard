@@ -92,4 +92,38 @@ public class VeriTabaniYoneticisi {
         }
         return liste;
     }
+
+    // ... (Diğer metotların altına ekle) ...
+
+    // [YENİ] Kullanıcı Giriş Kontrolü (DB'den bakar)
+    public static boolean girisYap(String kullaniciAdi, String sifre) {
+        // Senin veritabanındaki sütun adlarına göre sorgu:
+        String sql = "SELECT * FROM personel WHERE kullanici_adi = ? AND sifre = ?";
+
+        try (Connection conn = DriverManager.getConnection(DB_URL);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, kullaniciAdi);
+            pstmt.setString(2, sifre);
+
+            ResultSet rs = pstmt.executeQuery();
+
+            // Eğer kayıt varsa true döner (Giriş Başarılı)
+            return rs.next();
+
+        } catch (SQLException e) {
+            System.out.println("Giriş hatası: " + e.getMessage());
+            return false;
+        }
+    }
 }
+
+
+
+
+
+
+
+
+
+
