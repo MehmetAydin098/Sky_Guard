@@ -30,12 +30,16 @@ public class Helikopter extends HavaAraci {
             this.retNedeni = "Rüzgar çok şiddetli (> 60 km/s)";
             return false;
         }
+        if (havaDurumu.isYagisli()) {
+            setRetNedeni("Yağışlı havada görüş kaybı riski var.");
+            return false; // İzin yok
+        }
         return true; // Her şey yolunda
     }
 
     @Override
     public String logOlustur() {
-        return LocalDateTime.now() + " - " + getTipAdi() + " dikey kalkış yaptı.";
+        return LocalDateTime.now() + " - " + getTipAdi() + " sıraya alındı.";
     }
 
     // Interface zorunluluğu (Kullanılmıyor ama durmalı)

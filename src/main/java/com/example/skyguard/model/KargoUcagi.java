@@ -35,7 +35,7 @@ public class KargoUcagi extends HavaAraci {
 
     @Override
     public String logOlustur() {
-        return LocalDateTime.now() + " - Ağır tonajlı kargo uçağı havalandı.";
+        return LocalDateTime.now() + " - Ağır tonajlı kargo uçağı sıraya alındı.";
     }
 
     public void kuleyeBilgiVer(String mesaj) {}

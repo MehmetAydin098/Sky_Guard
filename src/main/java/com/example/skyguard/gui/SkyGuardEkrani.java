@@ -158,9 +158,28 @@ public class SkyGuardEkrani {
                 String kuyrukNo = txtKuyrukNo.getText();
                 String aracTipi = cmbUcakTipi.getValue();
 
-                int girilenAgirlik = 10000;
-                if (!txtAgirlik.getText().isEmpty()) {
-                    girilenAgirlik = Integer.parseInt(txtAgirlik.getText());
+                int girilenAgirlik = 0;
+
+                if (txtAgirlik.getText().trim().isEmpty()) {
+                    logaYaz("HATA: Lütfen uçağın ağırlığını giriniz!");
+                    return;
+                }
+
+                try {
+                    // Sayıyı önce 'long' olarak okuyoruz (Devasa sayı kontrolü için)
+                    long geciciAgirlik = Long.parseLong(txtAgirlik.getText().trim());
+
+                    if (geciciAgirlik > 2000000000) { // 2 Milyar kg sınırı
+                        logaYaz("HATA: Girilen ağırlık matematiksel sınırları aşıyor!");
+                        return;
+                    }
+
+                    // Sorun yoksa int'e çevirip alıyoruz
+                    girilenAgirlik = (int) geciciAgirlik;
+
+                } catch (NumberFormatException ex) {
+                    logaYaz("HATA: Ağırlık alanına sadece SAYI giriniz!");
+                    return;
                 }
 
                 HavaAraci ucak = null;
@@ -180,12 +199,6 @@ public class SkyGuardEkrani {
                 }
 
                 ucak.setAgirlik(girilenAgirlik);
-
-                // [Ödev Gereği]: Sembolik döngü
-                int kontrolSayaci = 0;
-                do {
-                    kontrolSayaci++;
-                } while (kontrolSayaci < 3);
 
                 boolean izinVar = ucak.kalkisIzniKontrol(hava, 3000);
 
@@ -225,11 +238,33 @@ public class SkyGuardEkrani {
             }
         });
 
-        // Rapor Kaydet Butonu
+        // RAPOR KAYDET BUTONU
         btnRapor.setOnAction(e -> {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter("GunlukRapor.txt"))) {
+
+                // 1. ADIM: Rapor Başlığı Hazırlama
+                String tarih = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
+                String gorevliAdi = "Bilinmiyor";
+
+                // Eğer giriş yapan biri varsa ismini alalım
+                if (Main.aktifKullanici != null) {
+                    gorevliAdi = Main.aktifKullanici.getAd() + " " + Main.aktifKullanici.getSoyad();
+                }
+
+                // 2. ADIM: Dosyanın Tepesine Başlığı Yazma
+                writer.write("========================================\n");
+                writer.write("      SKYGUARD GÜNLÜK UÇUŞ RAPORU       \n");
+                writer.write("========================================\n");
+                writer.write("Oluşturulma Tarihi : " + tarih + "\n");
+                writer.write("Nöbetçi Kontrolör  : " + gorevliAdi + "\n");
+                writer.write("----------------------------------------\n");
+                writer.write("LOG KAYITLARI:\n\n");
+
+                // 3. ADIM: Log Alanındaki Verileri Yazma
                 writer.write(logAlani.getText());
-                logaYaz("BAŞARILI: Rapor kaydedildi.");
+
+                logaYaz("BAŞARILI: Rapor kaydedildi (Kontrolör: " + gorevliAdi + ")");
+
             } catch (IOException ex) {
                 logaYaz("HATA: Dosya yazılamadı.");
             }
