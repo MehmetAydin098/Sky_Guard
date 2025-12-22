@@ -1,0 +1,5 @@
+Yolcu Uçağı,TK-1923,50000
+Kargo Uçağı,UPS-KARGO,85000
+Helikopter,POLIS-06,3000
+Yolcu Uçağı,LH-450,60000
+Helikopter,SAGLIK-112,2500

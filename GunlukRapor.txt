@@ -1,0 +1,21 @@
+========================================
+      SKYGUARD GÜNLÜK UÇUŞ RAPORU       
+========================================
+Oluşturulma Tarihi : 22.12.2025 15:20
+Nöbetçi Kontrolör  : Kule Amiri
+----------------------------------------
+LOG KAYITLARI:
+
+15:20:28 >> Sistem Başlatıldı. DB'den 10 kayıt yüklendi (Sıralandı).
+15:20:28 >> Sonraki genel sistem bakımı: 2026-01-21
+15:20:28 >> --- Günlük Plan Kontrol Ediliyor ---
+15:20:31 >> HAVALANDI: Kargo1234
+15:20:31 >> HAVALANDI: Kargo12345
+15:20:31 >> HAVALANDI: Kargo123456
+15:20:31 >> HAVALANDI: LH-450
+15:20:31 >> HAVALANDI: POLIS-06
+15:20:31 >> HAVALANDI: SAGLIK-112
+15:20:32 >> HAVALANDI: TK-1923
+15:20:32 >> HAVALANDI: TK1923
+15:20:32 >> HAVALANDI: UPS-KARGO
+15:20:32 >> HAVALANDI: Yolcu
