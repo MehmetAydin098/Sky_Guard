@@ -1,11 +1,10 @@
 package com.example.skyguard.model;
-
 import java.time.LocalDateTime;
 
 public class Helikopter extends HavaAraci {
 
     public Helikopter(String kuyrukNo, int agirlik) {
-        super(kuyrukNo, agirlik);
+        super(kuyrukNo, agirlik); // Verileri üst sınıfa (HavaAraci) gönder
     }
 
     @Override
@@ -13,43 +12,33 @@ public class Helikopter extends HavaAraci {
         return "Helikopter";
     }
 
-    @Override
-    public String logOlustur() {
-        return LocalDateTime.now() + " - " + getTipAdi() + " (" + getKuyrukNo() + ") dikey iniş/kalkış yaptı.";
-    }
-
-    // YENİ EKLENEN KISIM: Kontrol Mantığı
+    // Helikoptere Özel Kalkış Kontrolü
     @Override
     public boolean kalkisIzniKontrol(HavaDurumu havaDurumu, double pistUzunlugu) {
+        // 1. Ağırlık Kontrolü
         if (getAgirlik() > 15000) {
             this.retNedeni = "Ağırlık limiti aşıldı! (Max 15.000kg)";
-            System.out.println("RET: " + this.retNedeni);
             return false;
         }
-        // [YENİ]: Görüş Mesafesi Kontrolü
+        // 2. Görüş Mesafesi (Sisli havada kalkamaz)
         if (havaDurumu.getGorusMesafesi() < 500) {
-            this.retNedeni = "Düşük görüş (Sisli hava) (" + havaDurumu.getGorusMesafesi() + " < 500m)";
-            System.out.println("RET: " + this.retNedeni);
+            this.retNedeni = "Görüş mesafesi yetersiz (< 500m)";
             return false;
         }
+        // 3. Rüzgar Limiti
         if (havaDurumu.getRuzgarHizi() > 60) {
-            this.retNedeni = "Şiddetli rüzgar (" + havaDurumu.getRuzgarHizi() + " > 60 km/s)";
+            this.retNedeni = "Rüzgar çok şiddetli (> 60 km/s)";
             return false;
         }
-
-
-        return true;
-    }
-    // --- [PDF GEREKSİNİMİ]: Interface Metotlarının Override Edilmesi ---
-
-    @Override
-    public String durumRaporuVer() {
-        // Her sınıf için buradaki ismi değiştirebilirsin (Helikopter için "Helikopter" yaz)
-        return "Durum: " + getKuyrukNo() + " uçuşa hazır.";
+        return true; // Her şey yolunda
     }
 
     @Override
-    public void kuleyeBilgiVer(String mesaj) {
-        System.out.println("KULEYE MESAJ [" + getKuyrukNo() + "]: " + mesaj);
+    public String logOlustur() {
+        return LocalDateTime.now() + " - " + getTipAdi() + " dikey kalkış yaptı.";
     }
+
+    // Interface zorunluluğu (Kullanılmıyor ama durmalı)
+    public void kuleyeBilgiVer(String mesaj) {}
+    public String durumRaporuVer() { return ""; }
 }

@@ -1,8 +1,8 @@
 package com.example.skyguard.exception;
 
-// [PDF Gereksinimi]: 2. Özel Exception Sınıfı
+// Veri girişinde mantık hatası olursa (Örn: Negatif ağırlık) fırlatılır
 public class HataliVeriException extends Exception {
     public HataliVeriException(String mesaj) {
-        super(mesaj);
+        super(mesaj); // Hata mesajını üst sınıfa iletir
     }
 }
