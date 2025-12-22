@@ -2,6 +2,7 @@ package com.example.skyguard.gui;
 
 import com.example.skyguard.database.VeriTabaniYoneticisi;
 import com.example.skyguard.personel.KuleGorevlisi;
+import com.example.skyguard.Main; // Main sınıfına erişim için
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -39,7 +40,7 @@ public class GirisEkrani {
             );
             arkaPlanKatmani.setBackground(new Background(bgImage));
         } catch (FileNotFoundException e) {
-            System.out.println("Arka plan resmi bulunamadı.");
+            System.out.println("Arka plan resmi bulunamadı. Varsayılan renk kullanılıyor.");
             arkaPlanKatmani.setStyle("-fx-background-color: linear-gradient(to bottom, #1c2e4a, #2c3e50);");
         }
 
@@ -65,32 +66,27 @@ public class GirisEkrani {
             System.exit(0);
         });
 
-        // X butonunu sol üste sabitle (Soldan 20px, Üstten 20px)
         AnchorPane.setTopAnchor(kapatButonu, 20.0);
         AnchorPane.setLeftAnchor(kapatButonu, 20.0);
 
 
         // --- B) GİRİŞ PANELİ (SAĞA YASLI & GENİŞ) ---
-        VBox girisPaneli = new VBox(25); // Elemanlar arası boşluk
-        girisPaneli.setPadding(new Insets(60)); // İçeriden boşluk
-        girisPaneli.setAlignment(Pos.CENTER_LEFT); // İçerikler sola yaslı ortada
+        VBox girisPaneli = new VBox(25);
+        girisPaneli.setPadding(new Insets(60));
+        girisPaneli.setAlignment(Pos.CENTER_LEFT);
 
-        // [GÜNCELLEME]: Saydamlık 0.95 -> 0.75 yapıldı (Daha şeffaf)
-        // [GÜNCELLEME]: Genişlik artırıldı (550px)
         girisPaneli.setPrefWidth(550);
 
         girisPaneli.setStyle(
-                "-fx-background-color: rgba(20, 30, 50, 0.75); " + // Daha saydam lacivert
-                        "-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 20, 0, -10, 0);" // Gölge
+                "-fx-background-color: rgba(20, 30, 50, 0.75); " +
+                        "-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 20, 0, -10, 0);"
         );
 
-        // BAŞLIK
         Label baslikLabel = new Label("Havalimanı\nYönetim Sistemi\nGiriş");
-        baslikLabel.setFont(Font.font("Segoe UI", FontWeight.BOLD, 40)); // Font biraz büyüdü
+        baslikLabel.setFont(Font.font("Segoe UI", FontWeight.BOLD, 40));
         baslikLabel.setTextFill(Color.WHITE);
         baslikLabel.setWrapText(true);
 
-        // Form Elemanları
         String fieldStyle = "-fx-background-color: rgba(52, 73, 94, 0.9); -fx-text-fill: white; -fx-prompt-text-fill: #bdc3c7; -fx-font-size: 15px; -fx-padding: 15px; -fx-background-radius: 0;";
 
         Label lblKad = new Label("KULLANICI ADI");
@@ -135,15 +131,24 @@ public class GirisEkrani {
             String kAd = kullaniciAdiField.getText();
             String sifre = sifreField.getText();
 
-            if (VeriTabaniYoneticisi.girisYap(kAd, sifre)) {
+            // --- [REVİZE] Veritabanından kullanıcıyı nesne olarak istiyoruz ---
+            KuleGorevlisi bulunanPersonel = VeriTabaniYoneticisi.kullaniciGetir(kAd, sifre);
+
+            if (bulunanPersonel != null) {
+                // GİRİŞ BAŞARILI
                 mesajLabel.setTextFill(Color.LIGHTGREEN);
-                mesajLabel.setText("Giriş Başarılı!");
+                mesajLabel.setText("Giriş Başarılı! Yönlendiriliyorsunuz...");
+
+                // Main sınıfındaki statik değişkene GERÇEK VERİYİ atıyoruz
+                Main.aktifKullanici = bulunanPersonel;
+
+                System.out.println("DB'den Giriş Yapıldı: " + Main.aktifKullanici.getTamAd());
 
                 stage.setFullScreen(false);
-                KuleGorevlisi aktifKullanici = new KuleGorevlisi(kAd, "Personel", 101, "08:00-16:00", 1);
                 SkyGuardEkrani anaEkran = new SkyGuardEkrani();
                 anaEkran.goster(stage);
             } else {
+                // GİRİŞ BAŞARISIZ
                 mesajLabel.setTextFill(Color.SALMON);
                 mesajLabel.setText("Hatalı Kullanıcı Adı veya Şifre!");
             }
@@ -172,15 +177,12 @@ public class GirisEkrani {
                 mesajLabel
         );
 
-        // [GÜNCELLEME]: AnchorPane ile paneli Sağa, Üste ve Alta yapıştırıyoruz (0px boşluk)
         AnchorPane.setRightAnchor(girisPaneli, 0.0);
         AnchorPane.setTopAnchor(girisPaneli, 0.0);
         AnchorPane.setBottomAnchor(girisPaneli, 0.0);
 
-        // Paneli ve butonu katmana ekle
         arayuzKatmani.getChildren().addAll(girisPaneli, kapatButonu);
 
-        // --- SAHNE OLUŞTURMA ---
         kokPanel.getChildren().addAll(arkaPlanKatmani, arayuzKatmani);
 
         Scene sahne = new Scene(kokPanel);

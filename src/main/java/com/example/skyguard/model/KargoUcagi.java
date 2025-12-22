@@ -46,8 +46,16 @@ public class KargoUcagi extends HavaAraci {
         }
         return true;
     }
+    // --- [PDF GEREKSİNİMİ]: Interface Metotlarının Override Edilmesi ---
+
     @Override
-    public void kuleyeBilgiVer(String mesaj) { System.out.println("Kargo Pilotu: " + mesaj); }
+    public String durumRaporuVer() {
+        // Her sınıf için buradaki ismi değiştirebilirsin (Helikopter için "Helikopter" yaz)
+        return "Durum: " + getKuyrukNo() + " uçuşa hazır.";
+    }
+
     @Override
-    public String durumRaporuVer() { return "Yükleme tamamlandı."; }
+    public void kuleyeBilgiVer(String mesaj) {
+        System.out.println("KULEYE MESAJ [" + getKuyrukNo() + "]: " + mesaj);
+    }
 }

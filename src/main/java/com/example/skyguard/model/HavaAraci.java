@@ -14,6 +14,7 @@ public abstract class HavaAraci implements Loglanabilir, KontrolEdilebilir {
     private int yakitKapasitesi;
     private byte personelSayisi;
 
+
     // [YENİ EKLENEN KISIM]: Reddedilme nedenini tutacak değişken.
     // 'protected' yaptık ki alt sınıflar (YolcuUcagi vb.) buna veri yazabilsin.
     protected String retNedeni = "";

@@ -1,14 +1,23 @@
 package com.example.skyguard.model;
 
+/**
+ * Uçuş güvenliğini etkileyen anlık meteorolojik verileri temsil eden sınıf.
+ * Rüzgar, görüş mesafesi ve pist durumu gibi kritik parametreleri kapsüller.
+ */
 public class HavaDurumu {
-    // [cite: 32] Tüm değişkenler private (Kapsülleme Kuralı).
-    // Dışarıdan kimse kafasına göre 'hava.ruzgarHizi = -500' diyemesin diye.
-    private int ruzgarHizi;       // km/saat
-    private int gorusMesafesi;    // metre
-    private boolean yagisli;      // true: Yağış var, false: Yok
-    private boolean pistBuzlu;    // true: Pist kaygan
 
-    // [cite: 35] Constructor Overloading (Aşırı Yükleme) - Seçenek 1: Tam Veri
+    private int ruzgarHizi;       // km/saat cinsinden
+    private int gorusMesafesi;    // metre cinsinden
+    private boolean yagisli;      // Yağış durumu (Kar/Yağmur)
+    private boolean pistBuzlu;    // Pist yüzey durumu
+
+    /**
+     * Tüm hava durumu parametreleri ile nesne oluşturur.
+     * @param ruzgarHizi Rüzgar hızı (km/s).
+     * @param gorusMesafesi Görüş mesafesi (m).
+     * @param yagisli Yağış var mı?
+     * @param pistBuzlu Pist buzlu mu?
+     */
     public HavaDurumu(int ruzgarHizi, int gorusMesafesi, boolean yagisli, boolean pistBuzlu) {
         this.ruzgarHizi = ruzgarHizi;
         this.gorusMesafesi = gorusMesafesi;
@@ -16,28 +25,37 @@ public class HavaDurumu {
         this.pistBuzlu = pistBuzlu;
     }
 
-    // [cite: 35] Constructor Overloading - Seçenek 2: Sadece Rüzgar (Hızlı test için)
+    /**
+     * Constructor Overloading: Hızlı test için sadece rüzgar hızı ile nesne oluşturur.
+     * Diğer değerler varsayılan olarak (Görüş: 10km, Yağış: Yok, Buz: Yok) atanır.
+     * @param ruzgarHizi Rüzgar hızı (km/s).
+     */
     public HavaDurumu(int ruzgarHizi) {
-        this(ruzgarHizi, 10000, false, false); // Diğerlerini varsayılan yaptık
+        this(ruzgarHizi, 10000, false, false);
     }
 
-    // [cite: 34] Getter Metotları (Veriyi okumak için)
+    // --- Erişim (Getter) Metotları ---
+
     public int getRuzgarHizi() { return ruzgarHizi; }
     public int getGorusMesafesi() { return gorusMesafesi; }
-    public boolean isYagisli() { return yagisli; }     // boolean get yerine 'is' kullanılır
+    public boolean isYagisli() { return yagisli; }
     public boolean isPistBuzlu() { return pistBuzlu; }
 
-    // [cite: 36, 38] Setter Metodu ve Kontrol
+    // --- Değiştirme (Setter) Metotları ve Validasyon ---
+
+    /**
+     * Rüzgar hızını günceller. Negatif değer girilirse 0 olarak düzeltilir.
+     * @param ruzgarHizi Yeni rüzgar hızı.
+     */
     public void setRuzgarHizi(int ruzgarHizi) {
-        //  Aralık kontrolü: Mantıksız veri girişini engelliyoruz.
         if (ruzgarHizi < 0) {
             System.out.println("Hata: Rüzgar hızı 0'dan küçük olamaz!");
-            this.ruzgarHizi = 0; // Hatalıysa 0 yap
+            this.ruzgarHizi = 0;
         } else {
             this.ruzgarHizi = ruzgarHizi;
         }
     }
-    // [PDF EKSİK GİDERİLDİ]: 4. Setter Validasyonu
+
     public void setGorusMesafesi(int gorusMesafesi) {
         if (gorusMesafesi < 0) {
             System.out.println("Hata: Görüş mesafesi negatif olamaz.");
@@ -47,16 +65,10 @@ public class HavaDurumu {
         }
     }
 
-    // [PDF EKSİK GİDERİLDİ]: 5. Setter Validasyonu
     public void setYagisli(boolean yagisli) {
-        // Basit bir lojik kontrol (Örn: Rüzgar 0 iken fırtına olamaz gibi)
         if (this.ruzgarHizi == 0 && yagisli) {
             System.out.println("Bilgi: Rüzgarsız havada yağış kaydı girildi.");
         }
         this.yagisli = yagisli;
     }
-
-
-
-
 }

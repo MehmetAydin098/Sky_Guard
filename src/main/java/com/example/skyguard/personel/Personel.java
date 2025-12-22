@@ -1,32 +1,49 @@
 package com.example.skyguard.personel;
 
-// [cite: 46] Abstract (Soyut) sınıf. Tek başına 'new Personel()' diyemezsin.
+/**
+ * Havalimanı çalışanları için ortak özellikleri barındıran temel sınıf.
+ */
+// [Abstract Class]: Bu sınıf soyuttur, tek başına 'new' ile üretilemez. Sadece miras alınabilir.
 public abstract class Personel {
-    // [cite: 21] Değişken tipleri (String, int)
+
+    // [Encapsulation]: Veriler 'private' yapılarak dışarıdan doğrudan erişime kapatıldı.
     private String ad;
     private String soyad;
     private int personelID;
 
-    // Yapıcı Metot
+    // [Constructor]: Nesne oluşturulurken çalışan ve ilk değerleri atayan yapıcı metot.
     public Personel(String ad, String soyad, int personelID) {
         this.ad = ad;
         this.soyad = soyad;
         this.personelID = personelID;
     }
-    // [PDF EKSİK GİDERİLDİ]: Constructor Overloading (2. Sınıf Örneği)
-    // Sadece İsim Soyisim ile personel oluşturma (ID otomatik 0 atanır)
+
+    // [Constructor Overloading]: Aynı isimli metodun farklı parametrelerle tekrar yazılması.
+    // Eğer ID girilmezse, diğer constructor'ı çağırarak ID'yi otomatik 0 yapar.
     public Personel(String ad, String soyad) {
-        this(ad, soyad, 0); // Diğer constructor'ı çağırır
+        this(ad, soyad, 0);
     }
 
-    // [cite: 47] Abstract Metot: Gövdesi yok.
-    // Alt sınıflar (KuleGorevlisi) bu metodu kendine göre DOLDURMAK ZORUNDA.
+    // [Abstract Method]: Gövdesi yoktur (süslü parantez yok).
+    // Kural: Bu sınıfı miras alan herkes, bu metodu kendi içinde yazmak (Override etmek) ZORUNDADIR.
     public abstract String gorevTanimiGetir();
 
-    // Somut Metot: Tüm personellerde aynı çalışır
-    public String getTamAd() {
-        return ad + " " + soyad; // String birleştirme [cite: 29]
+    // --- Getter Metotları ---
+    // Private olan değişkenleri dışarıya güvenli bir şekilde okutmak için açılan kapılar.
+
+    public String getAd() {
+        return ad;
     }
 
-    public int getPersonelID() { return personelID; }
+    public String getSoyad() {
+        return soyad;
+    }
+
+    public String getTamAd() {
+        return ad + " " + soyad;
+    }
+
+    public int getPersonelID() {
+        return personelID;
+    }
 }

@@ -36,11 +36,20 @@ public class Helikopter extends HavaAraci {
             this.retNedeni = "Şiddetli rüzgar (" + havaDurumu.getRuzgarHizi() + " > 60 km/s)";
             return false;
         }
+
+
         return true;
+    }
+    // --- [PDF GEREKSİNİMİ]: Interface Metotlarının Override Edilmesi ---
+
+    @Override
+    public String durumRaporuVer() {
+        // Her sınıf için buradaki ismi değiştirebilirsin (Helikopter için "Helikopter" yaz)
+        return "Durum: " + getKuyrukNo() + " uçuşa hazır.";
     }
 
     @Override
-    public void kuleyeBilgiVer(String mesaj) { System.out.println("Helikopter Pilotu: " + mesaj); }
-    @Override
-    public String durumRaporuVer() { return "Pervaneler dönüyor."; }
+    public void kuleyeBilgiVer(String mesaj) {
+        System.out.println("KULEYE MESAJ [" + getKuyrukNo() + "]: " + mesaj);
+    }
 }

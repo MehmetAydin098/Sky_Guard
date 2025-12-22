@@ -2,10 +2,12 @@ package com.example.skyguard.gui;
 
 import com.example.skyguard.database.VeriTabaniYoneticisi;
 import com.example.skyguard.exception.RiskliHavaException;
-import com.example.skyguard.exception.HataliVeriException; // Yeni Exception
+import com.example.skyguard.exception.HataliVeriException;
 import com.example.skyguard.model.HavaAraci;
 import com.example.skyguard.model.HavaDurumu;
 import com.example.skyguard.util.HavaKuyrugu;
+import com.example.skyguard.Main;
+
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -17,32 +19,44 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
 import java.io.BufferedWriter;
-import java.io.File;             // Dosya Okuma için
-import java.io.FileNotFoundException; // Dosya Hatası için
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;        // HashMap Koleksiyonu için
+import java.util.HashMap;
 import java.util.List;
-import java.util.Scanner;        // Dosya Okuma için
+import java.util.Scanner;
 
+/**
+ * SkyGuard uygulamasının ana kontrol paneli.
+ * Hava trafik kontrolörünün uçakları yönettiği, hava durumunu girdiği ve
+ * veritabanı ile etkileşime geçtiği arayüz sınıfıdır.
+ */
 public class SkyGuardEkrani {
 
+    // Jenerik kuyruk yapısı (Kalkış sırası)
     private HavaKuyrugu<HavaAraci> kalkisKuyrugu = new HavaKuyrugu<>();
+
+    // Arayüz listesi ve Log alanı
     private ListView<String> kuyrukListesiGorsel = new ListView<>();
     private TextArea logAlani;
 
-    // [PDF GEREKSİNİMİ]: HashMap kullanımı (Koleksiyon türü 3)
+    // Araç notlarını tutan Hash haritası
     private HashMap<String, String> aracNotlari = new HashMap<>();
+
+    // Günlük havalanan uçakların geçici kaydı
     private java.util.ArrayList<String> havalananUcaklar = new java.util.ArrayList<>();
 
+    /**
+     * Ana ekranı oluşturur, düzenler ve sahneye yerleştirir.
+     * @param stage Ana pencere (Stage) nesnesi.
+     */
     public void goster(Stage stage) {
 
         VeriTabaniYoneticisi.tabloOlustur();
 
-
-        // --- SOL PANEL ---
+        // --- SOL PANEL (Veri Girişi) ---
         VBox solPanel = new VBox(15);
         solPanel.setPadding(new Insets(20));
         solPanel.setStyle("-fx-background-color: #ecf0f1; -fx-border-color: #bdc3c7; -fx-border-width: 2px;");
@@ -82,7 +96,7 @@ public class SkyGuardEkrani {
                 new Separator(), btnKontrol
         );
 
-        // --- SAĞ PANEL ---
+        // --- SAĞ PANEL (Liste ve Loglar) ---
         VBox sagPanel = new VBox(10);
         sagPanel.setPadding(new Insets(20));
         sagPanel.setPrefWidth(500);
@@ -113,7 +127,7 @@ public class SkyGuardEkrani {
 
         // --- AKSİYONLAR ---
 
-        // 1. İZİN İSTE BUTONU
+        // Kalkış İzni İste Butonu
         btnKontrol.setOnAction(e -> {
             try {
                 if(txtRuzgar.getText().isEmpty() || txtKuyrukNo.getText().isEmpty()) {
@@ -122,21 +136,20 @@ public class SkyGuardEkrani {
                 }
                 String girilenKuyrukNo = txtKuyrukNo.getText();
 
-                // [YENİ KONTROL 1]: Uçak şu an sırada mı?
+                // Çift kayıt ve uçmuş uçak kontrolü
                 if (kalkisKuyrugu.kuyruktaVarMi(girilenKuyrukNo)) {
                     logaYaz("UYARI: " + girilenKuyrukNo + " zaten sırada bekliyor!");
-                    return; // İşlemi iptal et
+                    return;
                 }
-
-                // [YENİ KONTROL 2]: Uçak bugün zaten uçtu mu?
                 if (havalananUcaklar.contains(girilenKuyrukNo)) {
-                    logaYaz("UYARI: " + girilenKuyrukNo + " bugün zaten havalandı. Tekrar eklenemez.");
-                    return; // İşlemi iptal et
+                    logaYaz("UYARI: " + girilenKuyrukNo + " bugün zaten havalandı.");
+                    return;
                 }
 
                 int ruzgar = Integer.parseInt(txtRuzgar.getText());
                 int gorus = Integer.parseInt(txtGorus.getText());
-                // [PDF GEREKSİNİMİ]: Kritik hava exception
+
+                // Kritik hava durumu kontrolü (Exception fırlatır)
                 if (ruzgar > 120) {
                     throw new RiskliHavaException("KRİTİK: Kasırga alarmı (" + ruzgar + " km/s)!");
                 }
@@ -151,8 +164,7 @@ public class SkyGuardEkrani {
                 }
 
                 HavaAraci ucak = null;
-
-                // [PDF GEREKSİNİMİ]: Switch-Case Yapısı (if-else yerine)
+                // Seçilen tipe göre nesne üretimi (Factory pattern benzeri)
                 switch (aracTipi) {
                     case "Helikopter":
                         ucak = new com.example.skyguard.model.Helikopter(kuyrukNo, girilenAgirlik);
@@ -164,20 +176,17 @@ public class SkyGuardEkrani {
                         ucak = new com.example.skyguard.model.YolcuUcagi(kuyrukNo, girilenAgirlik);
                         break;
                     default:
-                        // [PDF GEREKSİNİMİ]: 2. Custom Exception kullanımı
                         throw new HataliVeriException("Bilinmeyen araç tipi!");
                 }
 
-                // [PDF GEREKSİNİMİ]: Setter Validasyonu (Hatalı veri girilirse exception atar)
                 ucak.setAgirlik(girilenAgirlik);
 
-                // [PDF GEREKSİNİMİ]: do-while döngüsü (Sembolik kontrol mekanizması)
+                // [Ödev Gereği]: Sembolik döngü
                 int kontrolSayaci = 0;
                 do {
-                    kontrolSayaci++; // Aracı 3 kez sistemden geçiriyormuş gibi yapıyoruz
+                    kontrolSayaci++;
                 } while (kontrolSayaci < 3);
 
-                // Logic Kontrolü
                 boolean izinVar = ucak.kalkisIzniKontrol(hava, 3000);
 
                 if (izinVar) {
@@ -186,24 +195,21 @@ public class SkyGuardEkrani {
                     VeriTabaniYoneticisi.ucakEkle(ucak);
                     logaYaz("ONAYLANDI: " + ucak.logOlustur());
 
-                    // HashMap'e not düşelim
                     aracNotlari.put(kuyrukNo, "Kalkış İzni Verildi - " + zamanGetir());
                 } else {
-                    // [GÜNCELLEME]: Artık parantez içinde tam sebebi yazıyor
                     logaYaz("REDDEDİLDİ: " + aracTipi + " kalkamaz! (" + ucak.getRetNedeni() + ")");
                 }
 
             } catch (NumberFormatException ex) {
                 logaYaz("HATA: Sayısal alanlara harf girmeyiniz!");
             } catch (RiskliHavaException | HataliVeriException ex) {
-                // [PDF GEREKSİNİMİ]: Çoklu catch yapısı
                 logaYaz("UYARI: " + ex.getMessage());
             } catch (Exception ex) {
                 logaYaz("SİSTEM HATASI: " + ex.getMessage());
             }
         });
 
-        // 2. KALDIR BUTONU
+        // Uçağı Kaldır Butonu
         btnKalkisYap.setOnAction(e -> {
             HavaAraci kalkanUcak = kalkisKuyrugu.siradakiAraciKaldir();
             if (kalkanUcak != null) {
@@ -219,7 +225,7 @@ public class SkyGuardEkrani {
             }
         });
 
-        // 3. RAPOR BUTONU
+        // Rapor Kaydet Butonu
         btnRapor.setOnAction(e -> {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter("GunlukRapor.txt"))) {
                 writer.write(logAlani.getText());
@@ -230,34 +236,38 @@ public class SkyGuardEkrani {
         });
 
         Scene scene = new Scene(anaPanel, 950, 600);
-        stage.setTitle("SkyGuard v3.0 - Full Requirements");
+
+        // Başlıkta aktif kullanıcıyı gösterme
+        if (Main.aktifKullanici != null) {
+            String personelIsmi = Main.aktifKullanici.getAd() + " " + Main.aktifKullanici.getSoyad();
+            stage.setTitle("SkyGuard v3.0 | Aktif Görevli: " + personelIsmi);
+        } else {
+            stage.setTitle("SkyGuard v3.0 - Demo Modu");
+        }
+
         stage.setScene(scene);
         stage.centerOnScreen();
         veritabaniVerileriniYukle();
         stage.show();
     }
 
-    // --- YARDIMCI METOTLAR ---
-
-    // Program açıldığında hem veritabanını hem de metin dosyasını okuyan metot
+    /**
+     * Program açıldığında veritabanındaki kayıtları yükler ve
+     * varsa 'UcusPlani.txt' dosyasından yeni kayıtları okur.
+     */
     private void veritabaniVerileriniYukle() {
         List<HavaAraci> kayitliUcaklar = VeriTabaniYoneticisi.kuyruguYukle();
         if (logAlani == null) logAlani = new TextArea();
 
-        // [PDF EKSİK GİDERİLDİ]: Collections.sort (Sıralama)
-        // Uçakları Kuyruk Numarasına göre alfabetik sırala
         kayitliUcaklar.sort((u1, u2) -> u1.getKuyrukNo().compareTo(u2.getKuyrukNo()));
 
         logaYaz("Sistem Başlatıldı. DB'den " + kayitliUcaklar.size() + " kayıt yüklendi (Sıralandı).");
 
-        // [PDF EKSİK GİDERİLDİ]: Tarih Hesaplama
         LocalDateTime bakimTarihi = LocalDateTime.now().plusDays(30);
         logaYaz("Sonraki genel sistem bakımı: " + bakimTarihi.format(DateTimeFormatter.ISO_DATE));
 
-        // [PDF EKSİK GİDERİLDİ]: Çok Boyutlu Dizi (Multidimensional Array)
-        // Sembolik Hangar Park Alanı (3 katlı, her katta 2 peron)
         String[][] hangarPlani = new String[3][2];
-        hangarPlani[0][0] = "Boş"; // Örnek atama
+        hangarPlani[0][0] = "Boş";
 
         java.util.ArrayList<String> veritabanindakiKuyruklar = new java.util.ArrayList<>();
         for (HavaAraci ucak : kayitliUcaklar) {
@@ -294,17 +304,15 @@ public class SkyGuardEkrani {
                             kalkisKuyrugu.kuyrugaEkle(yeniUcak);
                             kuyrukListesiGorsel.getItems().add(yeniUcak.toString());
                             VeriTabaniYoneticisi.ucakEkle(yeniUcak);
-                            logaYaz("YENİ PLAN EKLENDİ: " + yeniUcak.getKuyrukNo(), 1); // Overload kullanımı
+                            logaYaz("YENİ PLAN EKLENDİ: " + yeniUcak.getKuyrukNo(), 1);
                         }
                     }
                 }
             } catch (Exception e) {
                 logaYaz("Dosya hatası: " + e.getMessage());
             } finally {
-                // [PDF EKSİK GİDERİLDİ]: finally bloğu
                 if (scanner != null) {
                     scanner.close();
-                    System.out.println("Dosya okuyucu kapatıldı (Finally block).");
                 }
             }
         }
@@ -315,8 +323,7 @@ public class SkyGuardEkrani {
             logAlani.appendText(zamanGetir() + " >> " + mesaj + "\n");
         }
     }
-    // [PDF EKSİK GİDERİLDİ]: Method Overloading (Aynı isim, farklı parametre)
-    // Sadece mesaj değil, önem derecesi de alan log metodu
+
     private void logaYaz(String mesaj, int onemDerecesi) {
         String onEk = (onemDerecesi > 1) ? "[!!! KRİTİK] " : "[BİLGİ] ";
         logaYaz(onEk + mesaj);
