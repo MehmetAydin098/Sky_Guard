@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Hava araçlarının kalkış sırasını yöneten Jenerik (Generic) sınıf.
- * @param <T> Listenin tutacağı veri tipi (Sadece HavaAraci ve alt sınıfları olabilir).
+ * <T> Listenin tutacağı veri tipi (Sadece HavaAraci ve alt sınıfları olabilir).
  */
 // [Generic Class]: <T extends HavaAraci> ifadesi "Bounded Type" (Sınırlı Tip) parametresidir.
 // Bu listeye String veya Integer eklenemez, sadece Uçak/Helikopter eklenebilir (Type Safety).
@@ -45,20 +45,6 @@ public class HavaKuyrugu<T extends HavaAraci> {
         System.out.println("--- KALKIŞ BEKLEYENLER ---");
         for (T arac : kuyrukListesi) {
             System.out.println("- " + arac.getKuyrukNo());
-        }
-    }
-
-    // [Generic Method]: Sınıfın T tipinden bağımsız olarak,
-    // dışarıdan gelen herhangi bir tipteki (E) veriyi yazdırabilir.
-    public <E> void genelBilgiYazdir(E veri) {
-        System.out.println("Generic Bilgi: " + veri.toString());
-    }
-
-    // [Wildcard (?)]: "HavaAraci veya ondan türeyen herhangi bir şeyin Listesi" anlamına gelir.
-    // Başka bir listeyi bu kuyruğa kopyalamak için kullanılır.
-    public void listeyiKopyala(List<? extends T> kaynakListe) {
-        for (T eleman : kaynakListe) {
-            this.kuyrugaEkle(eleman);
         }
     }
 

@@ -50,7 +50,7 @@ public class SkyGuardEkrani {
 
     /**
      * Ana ekranı oluşturur, düzenler ve sahneye yerleştirir.
-     * @param stage Ana pencere (Stage) nesnesi.
+     * Ana pencere (Stage) nesnesi.
      */
     public void goster(Stage stage) {
 
@@ -136,7 +136,7 @@ public class SkyGuardEkrani {
                 }
                 String girilenKuyrukNo = txtKuyrukNo.getText();
 
-                // Çift kayıt ve uçmuş uçak kontrolü
+                // uçmuş uçak kontrolü
                 if (kalkisKuyrugu.kuyruktaVarMi(girilenKuyrukNo)) {
                     logaYaz("UYARI: " + girilenKuyrukNo + " zaten sırada bekliyor!");
                     return;
@@ -242,7 +242,7 @@ public class SkyGuardEkrani {
         btnRapor.setOnAction(e -> {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter("GunlukRapor.txt"))) {
 
-                // 1. ADIM: Rapor Başlığı Hazırlama
+                // Rapor Başlığı Hazırlama
                 String tarih = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
                 String gorevliAdi = "Bilinmiyor";
 
@@ -251,7 +251,7 @@ public class SkyGuardEkrani {
                     gorevliAdi = Main.aktifKullanici.getAd() + " " + Main.aktifKullanici.getSoyad();
                 }
 
-                // 2. ADIM: Dosyanın Tepesine Başlığı Yazma
+                //Dosyanın Tepesine Başlığı Yazma
                 writer.write("========================================\n");
                 writer.write("      SKYGUARD GÜNLÜK UÇUŞ RAPORU       \n");
                 writer.write("========================================\n");
@@ -260,7 +260,7 @@ public class SkyGuardEkrani {
                 writer.write("----------------------------------------\n");
                 writer.write("LOG KAYITLARI:\n\n");
 
-                // 3. ADIM: Log Alanındaki Verileri Yazma
+                // Log Alanındaki Verileri Yazma
                 writer.write(logAlani.getText());
 
                 logaYaz("BAŞARILI: Rapor kaydedildi (Kontrolör: " + gorevliAdi + ")");
@@ -352,7 +352,7 @@ public class SkyGuardEkrani {
             }
         }
     }
-
+           // Overloading
     private void logaYaz(String mesaj) {
         if (logAlani != null) {
             logAlani.appendText(zamanGetir() + " >> " + mesaj + "\n");

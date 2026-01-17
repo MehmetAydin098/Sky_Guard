@@ -42,7 +42,7 @@ public class Helikopter extends HavaAraci {
         return LocalDateTime.now() + " - " + getTipAdi() + " sıraya alındı.";
     }
 
-    // Interface zorunluluğu (Kullanılmıyor ama durmalı)
+    // Interface kullanımı (Geliştirlebilir)
     public void kuleyeBilgiVer(String mesaj) {}
     public String durumRaporuVer() { return ""; }
 }

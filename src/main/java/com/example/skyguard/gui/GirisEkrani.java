@@ -131,7 +131,7 @@ public class GirisEkrani {
             String kAd = kullaniciAdiField.getText();
             String sifre = sifreField.getText();
 
-            // --- [REVİZE] Veritabanından kullanıcıyı nesne olarak istiyoruz ---
+            // --- Veritabanından kullanıcıyı nesne olarak istiyoruz ---
             KuleGorevlisi bulunanPersonel = VeriTabaniYoneticisi.kullaniciGetir(kAd, sifre);
 
             if (bulunanPersonel != null) {

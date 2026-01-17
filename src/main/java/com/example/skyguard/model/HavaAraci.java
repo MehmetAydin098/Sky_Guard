@@ -9,14 +9,14 @@ public abstract class HavaAraci implements Loglanabilir, KontrolEdilebilir {
     private String kuyrukNo;
     private int agirlik;
 
-    // [PDF GEREKSİNİMİ]: Primitive veri tipi çeşitliliği (byte kullanımı)
-    // Hocanın istediği "farklı veri tipleri kullanın" şartı için eklendi.
-    protected byte personelSayisi = 2; // Varsayılan pilot sayısı
+    //  Primitive veri tipi çeşitliliği (byte kullanımı)
+
+    protected byte personelSayisi = 2; // Varsayılan kule  sayısı
 
     // Alt sınıflar (Helikopter vb.) ret nedenini buraya yazabilsin diye 'protected' yaptık
     protected String retNedeni = "";
 
-    // Kurucu Metot (Constructor)
+    // Kurucu Metotmuz (Constructor)
     public HavaAraci(String kuyrukNo, int agirlik) {
         this.kuyrukNo = kuyrukNo;
         this.agirlik = agirlik;
@@ -30,12 +30,12 @@ public abstract class HavaAraci implements Loglanabilir, KontrolEdilebilir {
         this.agirlik = agirlik;
     }
 
-    // --- GETTER & SETTER METOTLARI ---
+    // -- GETTER & SETTER METOTLARI --
 
     public String getKuyrukNo() { return kuyrukNo; }
     public int getAgirlik() { return agirlik; }
 
-    // [EKLENDİ]: Helikopter sınıfındaki 'Cannot resolve method' hatasını çözen kısım burası!
+    //  Helikopter sınıfındaki 'Cannot resolve method' hatasını çözen kısım burası!
     public void setRetNedeni(String retNedeni) {
         this.retNedeni = retNedeni;
     }
@@ -43,7 +43,7 @@ public abstract class HavaAraci implements Loglanabilir, KontrolEdilebilir {
     // Neden reddedildiğini öğrenmek için okuma metodu
     public String getRetNedeni() { return retNedeni; }
 
-    // [EKLENDİ]: Byte veri tipi (personelSayisi) için metodlar
+    //  Byte veri tipi (personelSayisi) için metodlarımız
     public byte getPersonelSayisi() { return personelSayisi; }
     public void setPersonelSayisi(byte sayi) { this.personelSayisi = sayi; }
 

@@ -1,21 +1,26 @@
 ========================================
       SKYGUARD GÜNLÜK UÇUŞ RAPORU       
 ========================================
-Oluşturulma Tarihi : 22.12.2025 15:20
+Oluşturulma Tarihi : 29.12.2025 17:02
 Nöbetçi Kontrolör  : Kule Amiri
 ----------------------------------------
 LOG KAYITLARI:
 
-15:20:28 >> Sistem Başlatıldı. DB'den 10 kayıt yüklendi (Sıralandı).
-15:20:28 >> Sonraki genel sistem bakımı: 2026-01-21
-15:20:28 >> --- Günlük Plan Kontrol Ediliyor ---
-15:20:31 >> HAVALANDI: Kargo1234
-15:20:31 >> HAVALANDI: Kargo12345
-15:20:31 >> HAVALANDI: Kargo123456
-15:20:31 >> HAVALANDI: LH-450
-15:20:31 >> HAVALANDI: POLIS-06
-15:20:31 >> HAVALANDI: SAGLIK-112
-15:20:32 >> HAVALANDI: TK-1923
-15:20:32 >> HAVALANDI: TK1923
-15:20:32 >> HAVALANDI: UPS-KARGO
-15:20:32 >> HAVALANDI: Yolcu
+16:58:36 >> Sistem Başlatıldı. DB'den 5 kayıt yüklendi (Sıralandı).
+16:58:36 >> Sonraki genel sistem bakımı: 2026-01-28
+16:58:36 >> --- Günlük Plan Kontrol Ediliyor ---
+16:59:56 >> ONAYLANDI: 2025-12-29T16:59:56.686322500 - Yolcu Uçağı (TK-1925) pist başına geçti.
+17:00:07 >> HAVALANDI: LH-450
+17:00:07 >> HAVALANDI: POLIS-06
+17:00:07 >> HAVALANDI: SAGLIK-112
+17:00:07 >> HAVALANDI: TK-1923
+17:00:08 >> HAVALANDI: UPS-KARGO
+17:00:08 >> HAVALANDI: TK-1925
+17:00:08 >> BİLGİ: Sırada bekleyen uçak yok.
+17:01:22 >> UYARI: Hata: Rüzgar hızı 0'dan küçük olamaz! (Girilen: -1200)
+17:01:35 >> UYARI: KRİTİK: Kasırga alarmı (1200 km/s)!
+17:01:50 >> REDDEDİLDİ: Yolcu Uçağı kalkamaz! (Görüş mesafesi yolcu uçuşu için riskli (< 1000m))
+17:02:01 >> REDDEDİLDİ: Yolcu Uçağı kalkamaz! (Pist buzlu! Yolcu güvenliği için kalkış iptal.)
+17:02:08 >> ONAYLANDI: 2025-12-29T17:02:08.861005200 - Yolcu Uçağı (TK-1234) pist başına geçti.
+17:02:34 >> UYARI: TK-1234 zaten sırada bekliyor!
+17:02:40 >> REDDEDİLDİ: Helikopter kalkamaz! (Yağışlı havada görüş kaybı riski var.)

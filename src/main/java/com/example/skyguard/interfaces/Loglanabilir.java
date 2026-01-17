@@ -10,8 +10,8 @@ public interface Loglanabilir {
     /**
      * Nesneye ait işlem bilgisini veya durumunu içeren log metnini oluşturur.
      * Bu metin genellikle işlem raporlarında veya konsol çıktılarında kullanılır.
-     *
-     * @return Log kaydı olarak kullanılacak anlamlı bir metin (String).
+
+     *  Log kaydı olarak kullanılacak anlamlı bir metin (String).
      * (Örn: "TK-1923 sefer sayılı uçak iniş izni istedi.")
      */
     String logOlustur();

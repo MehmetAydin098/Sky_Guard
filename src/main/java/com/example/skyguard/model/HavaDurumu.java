@@ -15,11 +15,6 @@ public class HavaDurumu {
 
     /**
      * Tüm hava durumu parametreleri ile nesne oluşturur.
-     * @param ruzgarHizi Rüzgar hızı (km/s).
-     * @param gorusMesafesi Görüş mesafesi (m).
-     * @param yagisli Yağış var mı?
-     * @param pistBuzlu Pist buzlu mu?
-     * @throws HataliVeriException Eğer rüzgar hızı negatif girilirse.
      */
     public HavaDurumu(int ruzgarHizi, int gorusMesafesi, boolean yagisli, boolean pistBuzlu) throws HataliVeriException {
         //Doğrudan eşitlemek yerine Setter çağırıyoruz ki kontrol yapılsın.
@@ -32,8 +27,6 @@ public class HavaDurumu {
     /**
      * Constructor Overloading: Hızlı test için sadece rüzgar hızı ile nesne oluşturur.
      * Diğer değerler varsayılan olarak (Görüş: 10km, Yağış: Yok, Buz: Yok) atanır.
-     * @param ruzgarHizi Rüzgar hızı (km/s).
-     * @throws HataliVeriException Eğer rüzgar hızı negatif girilirse.
      */
     public HavaDurumu(int ruzgarHizi) throws HataliVeriException {
         this(ruzgarHizi, 10000, false, false);
@@ -50,8 +43,7 @@ public class HavaDurumu {
 
     /**
      * Rüzgar hızını günceller.
-     * @param ruzgarHizi Yeni rüzgar hızı.
-     * @throws HataliVeriException Eğer negatif değer girilirse fırlatılır.
+     * Eğer negatif değer girilirse fırlatılır.
      */
     public void setRuzgarHizi(int ruzgarHizi) throws HataliVeriException {
         // Rüzgar hızı 0 dan düşük olunca HATA fırlatıyoruz!

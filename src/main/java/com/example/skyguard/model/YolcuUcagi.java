@@ -27,7 +27,7 @@ public class YolcuUcagi extends HavaAraci {
         return LocalDateTime.now() + " - " + getTipAdi() + " (" + getKuyrukNo() + ") pist başına geçti.";
     }
 
-    // --- EN ÖNEMLİ KISIM: KALKIŞ KONTROL MANTIĞI ---
+    // --- KALKIŞ KONTROL MANTIĞI ---
     // Yolcu uçakları için güvenlik kuralları (Override edilmiş metot)
     @Override
     public boolean kalkisIzniKontrol(HavaDurumu havaDurumu, double pistUzunlugu) {
@@ -61,7 +61,7 @@ public class YolcuUcagi extends HavaAraci {
         return true;
     }
 
-    // --- INTERFACE ZORUNLU METOTLARI ---
+    //    INTERFACE GELİSTİRME METODLARİ
 
     @Override
     public String durumRaporuVer() {

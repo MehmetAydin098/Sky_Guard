@@ -4,7 +4,7 @@ import com.example.skyguard.model.HavaAraci;
 import com.example.skyguard.model.Helikopter;
 import com.example.skyguard.model.KargoUcagi;
 import com.example.skyguard.model.YolcuUcagi;
-import com.example.skyguard.personel.KuleGorevlisi; // Bunu eklemeyi unutma!
+import com.example.skyguard.personel.KuleGorevlisi;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -92,7 +92,7 @@ public class VeriTabaniYoneticisi {
         return liste;
     }
 
-    // --- [YENİ VE ÖNEMLİ METOT] ---
+    //
     // Kullanıcı adı ve şifreyi kontrol eder.
     // Doğruysa veritabanındaki bilgilerle bir 'KuleGorevlisi' nesnesi oluşturup döndürür.
     // Yanlışsa 'null' döndürür.
